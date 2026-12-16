@@ -3,7 +3,8 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const options={bundle:true,write:false,minify:true,legalComments:'none',target:'es2020'};
 const [js,css,template,license]=await Promise.all([
-  build({...options,entryPoints:['planner.js'],format:'iife'}),
+  // Escape multiline shader strings so the standalone HTML is stable across Git line endings.
+  build({...options,entryPoints:['planner.js'],format:'iife',supported:{'template-literal':false}}),
   build({...options,entryPoints:['planner.css']}),
   readFile('index.html','utf8'),
   readFile('node_modules/three/LICENSE','utf8')

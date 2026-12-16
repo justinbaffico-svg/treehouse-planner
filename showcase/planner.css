@@ -90,3 +90,7 @@ input:disabled+span{opacity:.46}
  .warning{order:-1;padding-block:8px}
  .stage{height:calc(100dvh - 50px)}
 }
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+}
