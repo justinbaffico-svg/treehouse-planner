@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e2a24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Treehouse">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Treehouse Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "/vendor/three/build/three.module.min.js",
+  "three/addons/": "/vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<main id="home">
+  <header class="home-head">
+    <h1>Treehouse Planner</h1>
+    <p>Turn a walk around your tree into a 3D study. This is a planning prototype. Do not build from its estimates. Consult an engineer and an arborist.</p>
+  </header>
+
+  <section class="card" aria-labelledby="new-scan-title">
+    <h2 id="new-scan-title">Scan a tree</h2>
+    <ol class="tips">
+      <li>Stand 8 to 12 feet from the trunk and hold the phone upright.</li>
+      <li>Walk one full circle in about a minute, keeping the trunk and the first big limbs in frame.</li>
+      <li>Include the ground at the base. Bright overcast light works best.</li>
+    </ol>
+    <form id="upload-form">
+      <label class="field">
+        <span>Name this tree</span>
+        <input type="text" name="name" value="Backyard tree" maxlength="60" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Trunk circumference at chest height, in inches <em>(optional, sets true scale)</em></span>
+        <input type="number" name="circumference_in" inputmode="decimal" min="6" max="400" step="0.5" placeholder="e.g. 68">
+      </label>
+      <label class="file-drop" id="file-drop">
+        <input type="file" name="video" accept="video/*" required>
+        <strong id="file-label">Choose or record a video</strong>
+        <span id="file-hint">MOV or MP4, about a minute</span>
+      </label>
+      <button class="btn primary" type="submit" id="upload-btn">Build the 3D plan</button>
+      <div class="progress" id="upload-progress" hidden><div></div><span></span></div>
+    </form>
+  </section>
+
+  <section aria-labelledby="scans-title">
+    <h2 id="scans-title">Your trees</h2>
+    <ul class="scan-list" id="scan-list"><li class="empty">No scans yet. Your first one will show up here.</li></ul>
+  </section>
+</main>
+
+<main id="scan" hidden>
+  <header class="bar">
+    <button class="icon-btn" id="back-btn" aria-label="Back to all trees">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="bar-title">
+      <h1 id="scan-name">Tree</h1>
+      <p id="scan-sub"></p>
+    </div>
+    <button class="btn small" id="ar-btn">View in your yard</button>
+  </header>
+
+  <div class="workspace">
+    <div class="viewport" id="viewport">
+      <canvas id="canvas3d"></canvas>
+      <div class="chips" id="layer-chips" role="group" aria-label="Show or hide layers"></div>
+      <div class="pick" id="pick" hidden></div>
+      <div class="busy" id="busy" hidden>
+        <div class="busy-box">
+          <strong id="busy-msg">Working</strong>
+          <div class="progress"><div id="busy-bar"></div></div>
+          <p>This takes a few minutes. You can leave this page and come back.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="verdict" id="verdict" hidden></div>
+      <nav class="tabs" role="tablist" aria-label="Plan sections">
+        <button role="tab" aria-selected="true" data-tab="plan">Design</button>
+        <button role="tab" aria-selected="false" data-tab="space">Space</button>
+        <button role="tab" aria-selected="false" data-tab="parts">Parts</button>
+        <button role="tab" aria-selected="false" data-tab="tree">Tree</button>
+      </nav>
+
+      <section class="panel" id="panel-plan" role="tabpanel">
+        <div class="opt">
+          <span class="opt-label">Levels</span>
+          <div class="seg" data-opt="levels"><button data-v="1">One</button><button data-v="2">Two</button></div>
+        </div>
+        <div class="opt">
+          <span class="opt-label">Main platform</span>
+          <div class="seg" data-opt="size"><button data-v="auto">Best fit</button><button data-v="S">6 × 6</button><button data-v="M">8 × 8</button><button data-v="L">10 × 8</button></div>
+        </div>
+        <div class="opt">
+          <span class="opt-label">Deck height</span>
+          <div class="stepper">
+            <button id="h-down" aria-label="Lower the deck">−</button>
+            <output id="h-out">Auto</output>
+            <button id="h-up" aria-label="Raise the deck">+</button>
+            <button class="link" id="h-auto">Auto</button>
+          </div>
+        </div>
+        <div class="opt">
+          <span class="opt-label">Sides</span>
+          <div class="seg" data-opt="walls"><button data-v="none">Open rails</button><button data-v="half">Half walls</button><button data-v="full">Enclosed</button></div>
+        </div>
+        <div class="opt">
+          <span class="opt-label">Roof</span>
+          <div class="seg" data-opt="roof"><button data-v="false">None</button><button data-v="true">Shed roof</button></div>
+        </div>
+        <div class="opt">
+          <span class="opt-label">Support</span>
+          <div class="seg" data-opt="support"><button data-v="auto">Tree + posts</button><button data-v="posts">Posts only</button></div>
+        </div>
+        <div id="level-cards"></div>
+        <p class="fine" id="disclaimer"></p>
+      </section>
+
+      <section class="panel" id="panel-space" role="tabpanel" hidden>
+        <p class="lead">Top view at deck height. Tap anywhere around the trunk to move the platform to that side.</p>
+        <div class="map-wrap"><canvas id="map" width="720" height="720"></canvas></div>
+        <div class="legend">
+          <span><i class="sw sw-deck"></i>Platform</span>
+          <span><i class="sw sw-tree"></i>Trunk and limbs</span>
+          <span><i class="sw sw-obst"></i>Fence, wall or structure</span>
+          <span><i class="sw sw-unk"></i>Not scanned</span>
+          <span><i class="sw sw-walk"></i>Where you walked</span>
+          <span><i class="sw sw-flag"></i>Limb in the way</span>
+        </div>
+        <button class="btn" id="auto-place">Use the best spot</button>
+        <h3>Limbs in the way</h3>
+        <ul class="plain" id="prune-list"></ul>
+      </section>
+
+      <section class="panel" id="panel-parts" role="tabpanel" hidden>
+        <div id="bom"></div>
+        <button class="btn" id="copy-bom">Copy shopping list</button>
+      </section>
+
+      <section class="panel" id="panel-tree" role="tabpanel" hidden>
+        <dl class="facts" id="tree-facts"></dl>
+        <form id="scale-form" class="scale-form">
+          <label class="field">
+            <span>Tape-measured trunk circumference at chest height, in inches</span>
+            <input type="number" name="circumference_in" inputmode="decimal" min="6" max="400" step="0.5" placeholder="e.g. 68">
+          </label>
+          <button class="btn" type="submit">Set scale from this</button>
+        </form>
+        <h3>Main limbs</h3>
+        <ul class="plain" id="limb-list"></ul>
+        <button class="btn danger" id="delete-scan">Delete this scan</button>
+      </section>
+    </div>
+  </div>
+</main>
+
+<dialog id="ar-dialog">
+  <div class="ar-head">
+    <strong>View in your yard</strong>
+    <button class="icon-btn" id="ar-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="ar-slot"></div>
+  <p class="fine">On a phone, tap the button on the model to open the camera. Place the model on the ground, then drag and rotate it until the brown trunk stand-in sits on your real trunk.</p>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

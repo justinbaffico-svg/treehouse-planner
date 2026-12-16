@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18372f">
+<title>Treehouse Planner · Interactive sample</title>
+<meta name="description" content="Rotate a generated tree, add a second level and look through the walls of a 3D treehouse. An experimental design viewer by Justin Baffico.">
+<link rel="icon" href="data:,">
+<!-- STYLE -->
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 23 22 6l18 17M10 18v13h24V18M15 31v8m14-8v8M18 31v-9h8v9"/><path stroke="#ffae58" d="M22 6V2m9 9 3-2h5"/></svg>
+    <h1>Treehouse Planner</h1>
+  </div>
+  <nav aria-label="About this project"><a href="https://baffico.me/projects/treehouse/">Project<span> story</span> ↗</a><a href="https://github.com/justinbaffico-svg/treehouse-planner">GitHub ↗</a></nav>
+</header>
+<main>
+  <section class="stage" aria-label="3D treehouse model">
+    <canvas id="scene" tabindex="0" aria-label="Interactive treehouse. Drag or press arrow keys to rotate. Use pinch or plus and minus to zoom. Home resets the view."></canvas>
+    <div class="legend"><span class="dot"></span>Generated tree</div>
+    <div class="views" aria-label="Camera views" role="group">
+      <button data-view="orbit" aria-pressed="true">3D</button><button data-view="front" aria-pressed="false">Front</button><button data-view="top" aria-pressed="false">Top</button>
+    </div>
+    <div class="zoom" role="group" aria-label="Camera controls">
+      <button id="closer" aria-label="Zoom in" title="Zoom in">+</button>
+      <button id="farther" aria-label="Zoom out" title="Zoom out">−</button>
+      <button id="home" aria-label="Reset camera" title="Reset camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 1 1 0 6m0-12v6h6"/></svg></button>
+    </div>
+    <p class="gesture">Drag to rotate · <span>Scroll</span><b>Pinch</b> to zoom</p>
+    <div id="notice" hidden role="alert"></div>
+  </section>
+  <aside>
+    <form id="options">
+      <div class="heading"><h2>Design</h2><button id="reset" type="reset">Reset design</button></div>
+      <fieldset><legend>Levels</legend>
+        <div class="choices">
+          <label><input type="radio" name="levels" value="1" checked><span>One</span></label>
+          <label><input type="radio" name="levels" value="2"><span>Two</span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Walls</legend>
+        <div class="choices">
+          <label><input type="radio" name="walls" value="open"><span>Open rails</span></label>
+          <label><input type="radio" name="walls" value="half" checked><span>Half walls</span></label>
+          <label><input type="radio" name="walls" value="full"><span>Enclosed</span></label>
+        </div>
+      </fieldset>
+      <div class="switches">
+        <label><input type="checkbox" name="roof" checked><span>Roof</span></label>
+        <label><input type="checkbox" name="tree" checked><span>Tree</span></label>
+        <label><input type="checkbox" name="leaves" checked><span>Foliage</span></label>
+      </div>
+      <label class="frame"><input type="checkbox" name="framing"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5zM3 8v9l9 5 9-5V8m-9 5v9M7 15l5-3 5 3"/></svg>Framing only</span></label>
+      <output id="description" class="sr" aria-live="polite"></output>
+    </form>
+    <div class="warning"><strong>Experimental · Not for construction</strong><p>This is a generated example. Real plans need review by a structural engineer and an arborist.</p></div>
+  </aside>
+</main>
+<noscript>This interactive model needs JavaScript and WebGL 2.</noscript>
+<!-- SCRIPT -->
+</body>
+</html>

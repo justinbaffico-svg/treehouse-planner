@@ -1,0 +1,9 @@
+{
+  "name": "treehouse-designer-web",
+  "private": true,
+  "description": "Browser libraries served from /vendor by the backend (no build step).",
+  "dependencies": {
+    "@google/model-viewer": "^4.4.0",
+    "three": "^0.183.0"
+  }
+}
