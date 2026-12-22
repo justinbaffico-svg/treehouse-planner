@@ -1,0 +1,77 @@
+<svg xmlns="http&#58;//www.w3.org/2000/svg" width="1280" height="288" viewBox="0 0 1280 288">
+  <title>Treehouse Planner</title>
+  <desc>3D deck layouts and branch clearance. An axonometric sketch shows a forked tree passing through a platform, with a limb marked in orange.</desc>
+  <defs>
+    <pattern id="paper" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0H32" fill="none" stroke="#1e2a24" stroke-opacity=".105" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="288" fill="#f2f4ef"/>
+  <rect width="1280" height="288" fill="url(#paper)"/>
+  <path d="M23 32h18m-9-9v18m1207-9h18m-9-9v18M23 256h18m-9-9v18m1207-9h18m-9-9v18" stroke="#1e2a24" opacity=".45" stroke-width="2"/>
+
+  <!-- Original app mark -->
+  <g transform="translate(64 80) scale(2)">
+    <rect width="64" height="64" rx="14" fill="#1e2a24" stroke="#1e2a24"/>
+    <path d="M29 58V34l-9-12M35 58V30l10-13M32 34V12" fill="none" stroke="#7fb08c" stroke-width="5" stroke-linecap="round"/>
+    <path d="M10 38h44" stroke="#1f5fa8" stroke-width="6" stroke-linecap="round"/>
+    <path d="M14 38v18M50 38v18" stroke="#d6ae74" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="228" y="151" fill="#1e2a24" font-size="72" textLength="607" lengthAdjust="spacingAndGlyphs" letter-spacing="-2.2" font-weight="700">Treehouse Planner</text>
+    <text x="232" y="198" fill="#1f5fa8" font-size="30" font-weight="500">3D deck layouts and branch clearance</text>
+  </g>
+
+  <g transform="translate(-4 12)">
+  <!-- Projected edges, witness lines and dimension ticks -->
+  <g fill="none" stroke="#1f5fa8" stroke-width="1.5">
+    <path opacity=".45" stroke-dasharray="7 5" d="M884 185l176 50 134-38M884 210l176-50 134 38M1060 57v197"/>
+    <path opacity=".58" d="M1060 235l39 11M1194 198l31 9M1194 110h48m-48 88h48"/>
+    <path d="M1078 244l141-40m-134 30v16m128-52v14M1232 102v103m-7-88 14-14m-14 102 14-14"/>
+  </g>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Lower trunk and posts -->
+    <g stroke="#2f7d4f" stroke-width="2.5" fill="#cfe3d2">
+      <path d="M1056 115l2 42-7 25-15 12 22-3 13 7 15-6 19 1-16-12-6-30 1-36Z"/>
+      <path d="M1065 154l-1 24-6 8m16-18 5 17" fill="none" stroke-width="1.5"/>
+    </g>
+    <g fill="#d6ae74" stroke="#1e2a24" stroke-width="2">
+      <path d="M932 118v77l9 3v-78m-1 28 20-23 8 3-28 31M1179 120v78l9-3v-77m-9 30-19-23-8 3 27 31"/>
+      <path d="M1055 148v85l5 2 5-2v-85m-10 34-25-34-11-3 36 49m10-12 25-34 11-3-36 49"/>
+    </g>
+
+    <!-- Rear rails and deck boards -->
+    <g stroke="#1f5fa8" fill="none" stroke-width="3">
+      <path d="M926 110V73l134-38 134 38v37M1060 35v37M993 54v37m134-37v37"/>
+      <path d="M926 100l134-38 134 38" stroke-width="2"/>
+    </g>
+    <g stroke="#1f5fa8">
+      <path d="M926 110l134-38 134 38-134 38Z" fill="#ffffff" stroke-width="3"/>
+      <path d="M942.75 114.75l134-38m-117.25 42.75 134-38m-117.25 42.75 134-38m-117.25 42.75 134-38m-117.25 42.75 134-38m-117.25 42.75 134-38m-117.25 42.75 134-38" fill="none" stroke-opacity=".62" stroke-width="1.5"/>
+      <path d="M926 110v12l134 38 134-38v-12l-134 38Z" fill="#dce8f4" stroke-width="3"/>
+      <path d="M1060 148v12" stroke-width="2"/>
+    </g>
+
+    <!-- Tree fork and marked limb -->
+    <g stroke="#2f7d4f" stroke-width="2.6" fill="#cfe3d2">
+      <path d="M1056 101q7-16-3-31l-18-21-9-19 8-4 11 16 17 14 3-17-2-23 12-1 4 28-1 20 18-13 17-22 8 5-14 24-17 17q-12 10-6 27-14 7-28 0Z"/>
+      <path d="M1068 96q5-19-5-32m12 17 19-21" fill="none" stroke-width="1.7"/>
+    </g>
+    <path d="M1062 84q-28-8-47-24l-17-25-8 5 15 29 21 16 31 13Z" fill="#e8590c" stroke="#934310" stroke-width="2"/>
+    <path d="M1002 53l-26-25h-42" fill="none" stroke="#e8590c" stroke-width="2.5"/>
+    <path d="M934 19v18l-24-9Z" fill="#e8590c"/>
+    <circle cx="1002" cy="53" r="5" stroke="#ffffff" stroke-width="2" fill="#e8590c"/>
+
+    <!-- Front rails and access ladder -->
+    <g stroke="#1f5fa8" fill="none">
+      <path d="M926 73l27 7.7v37m40 11.3V92l67 19 134-38M1060 111v37m67-56v37" stroke-width="4"/>
+      <path d="M926 99l27 7.7m40 11.3 67 19 134-38M939 77v26m71-6v26m16-22v26m17-21v26m34-26v26m16-31v26m17-30v26m34-36v26m16-31v26m17-30v26" stroke-width="2.5"/>
+    </g>
+    <g stroke="#1e2a24" fill="none" stroke-width="6">
+      <path d="M954 118l-38 96m77-85-38 96m-5-95 39 11m-46 6 39 11m-46 6 39 11m-46 6 39 11m-45 6 39 11"/>
+      <path d="M954 118l-38 96m77-85-38 96m-5-95 39 11m-46 6 39 11m-46 6 39 11m-46 6 39 11m-45 6 39 11" stroke="#d6ae74" stroke-width="3"/>
+    </g>
+  </g>
+  </g>
+</svg>
